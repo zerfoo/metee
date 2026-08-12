@@ -1,0 +1,25 @@
+// Package model defines the common interface for tree-based ML models.
+package model
+
+import "context"
+
+// Model is the interface that all tree-based models must implement.
+type Model interface {
+	// Train fits the model on the given features and targets.
+	Train(ctx context.Context, features [][]float64, targets []float64) error
+
+	// Predict returns predictions for the given features.
+	Predict(ctx context.Context, features [][]float64) ([]float64, error)
+
+	// Save serializes the model to the given path.
+	Save(ctx context.Context, path string) error
+
+	// Load deserializes the model from the given path.
+	Load(ctx context.Context, path string) error
+
+	// Importance returns feature importance scores keyed by feature name.
+	Importance() (map[string]float64, error)
+
+	// Name returns the model's name.
+	Name() string
+}
